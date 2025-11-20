@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICMS Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="dashboard-logo">
+                <img src="logo.png" alt="ICMS Logo">
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#overview" class="nav-link active" onclick="showSection('overview')">
+                        <i class="fas fa-home"></i> Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#admission-forms" class="nav-link" onclick="showSection('admission-forms')">
+                        <i class="fas fa-user-graduate"></i> Admission Forms
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact-forms" class="nav-link" onclick="showSection('contact-forms')">
+                        <i class="fas fa-envelope"></i> Contact Forms
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#analytics" class="nav-link" onclick="showSection('analytics')">
+                        <i class="fas fa-chart-line"></i> Analytics
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#settings" class="nav-link" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div class="header-title">
+                    <h1>Dashboard Overview</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn btn-primary" onclick="refreshData()">
+                        <i class="fas fa-sync"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3><i class="fas fa-user-graduate"></i> Total Admissions</h3>
+                    <div class="stat-number" id="totalAdmissions">0</div>
+                    <p>Applications received</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-envelope"></i> Total Contacts</h3>
+                    <div class="stat-number" id="totalContacts">0</div>
+                    <p>Inquiries received</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-clock"></i> Pending Actions</h3>
+                    <div class="stat-number" id="pendingActions">0</div>
+                    <p>Require attention</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-chart-line"></i> Recent Activity</h3>
+                    <div class="stat-number" id="recentActivity">0</div>
+                    <p>Last 24 hours</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>
+                        Admission Trends
+                        <div class="chart-actions">
+                            <button class="chart-action-btn">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="chart-action-btn">
+                                <i class="fas fa-expand"></i> View Full
+                            </button>
+                        </div>
+                    </h3>
+                    <canvas id="admissionChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>
+                        Contact Distribution
+                        <div class="chart-actions">
+                            <button class="chart-action-btn">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="chart-action-btn">
+                                <i class="fas fa-expand"></i> View Full
+                            </button>
+                        </div>
+                    </h3>
+                    <canvas id="contactChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Forms Table -->
+            <div class="recent-forms">
+                <h2>Recent Form Submissions</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentFormsTable">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="form-data-manager.js"></script>
+    <script>
+        // Enhanced security check for authentication
+        function checkAuth() {
+            const isAuthenticated = sessionStorage.getItem('adminAuthenticated') === 'true' || 
+                                  localStorage.getItem('adminAuthenticated') === 'true';
+            const username = sessionStorage.getItem('adminUsername') || 
+                           localStorage.getItem('adminUsername');
+
+            if (!isAuthenticated || username !== 'icmshub.camon') {
+                // Clear any existing auth data
+                sessionStorage.removeItem('adminAuthenticated');
+                sessionStorage.removeItem('adminUsername');
+                localStorage.removeItem('adminAuthenticated');
+                localStorage.removeItem('adminUsername');
+                // Redirect to login
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        // Check authentication immediately
+        checkAuth();
+
+        // Also check periodically to ensure continuous authentication
+        setInterval(checkAuth, 5000);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            refreshData();
+        });
+
+        function initializeDashboard() {
+            // Initialize Charts
+            const admissionCtx = document.getElementById('admissionChart').getContext('2d');
+            new Chart(admissionCtx, {
+                type: 'line',
+                data: {
+                    labels: getLast7Days(),
+                    datasets: [{
+                        label: 'Admission Applications',
+                        data: getAdmissionTrend(),
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0,0,0,0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            const contactCtx = document.getElementById('contactChart').getContext('2d');
+            new Chart(contactCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Admission Inquiry', 'Academic Info', 'Career', 'General'],
+                    datasets: [{
+                        data: getContactDistribution(),
+                        backgroundColor: [
+                            '#2563eb',
+                            '#3b82f6',
+                            '#60a5fa',
+                            '#93c5fd'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        function refreshData() {
+            const admissionForms = JSON.parse(localStorage.getItem('admissionForms') || '[]');
+            const contactForms = JSON.parse(localStorage.getItem('contactForms') || '[]');
+
+            document.getElementById('totalAdmissions').textContent = admissionForms.length;
+            document.getElementById('totalContacts').textContent = contactForms.length;
+            
+            const pendingCount = admissionForms.filter(f => f.status === 'New').length + 
+                               contactForms.filter(f => f.status === 'New').length;
+            document.getElementById('pendingActions').textContent = pendingCount;
+
+            const last24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
+            const recentCount = [...admissionForms, ...contactForms].filter(f => 
+                new Date(f.timestamp) > last24Hours
+            ).length;
+            document.getElementById('recentActivity').textContent = recentCount;
+
+            updateRecentFormsTable([...admissionForms, ...contactForms]);
+        }
+
+        function updateRecentFormsTable(forms) {
+            const tbody = document.getElementById('recentFormsTable');
+            const recentForms = forms
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .slice(0, 10);
+
+            tbody.innerHTML = recentForms.map(form => `
+                <tr>
+                    <td>${form.id}</td>
+                    <td>${form.id.startsWith('AD') ? 'Admission' : 'Contact'}</td>
+                    <td>${new Date(form.timestamp).toLocaleDateString()}</td>
+                    <td>${form.studentName || form.name}</td>
+                    <td>
+                        <span class="status-badge status-${form.status?.toLowerCase() || 'new'}">
+                            ${form.status || 'New'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="action-btn" onclick="viewForm('${form.id}')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getLast7Days() {
+            const days = [];
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                days.push(date.toLocaleDateString('en-US', { weekday: 'short' }));
+            }
+            return days;
+        }
+
+        function getAdmissionTrend() {
+            const admissionForms = JSON.parse(localStorage.getItem('admissionForms') || '[]');
+            const last7Days = getLast7Days();
+            
+            return last7Days.map(day => {
+                return admissionForms.filter(form => {
+                    const formDay = new Date(form.timestamp)
+                        .toLocaleDateString('en-US', { weekday: 'short' });
+                    return formDay === day;
+                }).length;
+            });
+        }
+
+        function getContactDistribution() {
+            const contactForms = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const subjects = ['admission', 'academic', 'career', 'general'];
+            
+            return subjects.map(subject => 
+                contactForms.filter(form => 
+                    form.subject.toLowerCase().includes(subject)
+                ).length
+            );
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+
+            document.querySelector('.header-title h1').textContent = 
+                sectionId.split('-').map(word => 
+                    word.charAt(0).toUpperCase() + word.slice(1)
+                ).join(' ');
+
+            refreshData();
+        }
+
+        function viewForm(id) {
+            window.location.href = `forms-data-sheet.html?id=${id}`;
+        }
+    </script>
+</body>
+</html>

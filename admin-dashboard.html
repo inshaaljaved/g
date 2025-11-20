@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICMS Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="modal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Top Navbar (replaces previous sidebar). On mobile the menu is hidden and opened with hamburger -->
+        <header class="dashboard-navbar">
+            <div class="navbar-inner">
+                <div class="dashboard-logo">
+                    <img src="logo.png" alt="ICMS Logo">
+                </div>
+
+                <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="hamburger"></span>
+                </button>
+
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#overview" class="nav-link active" onclick="showSection('overview')">
+                            <i class="fas fa-home"></i> Overview
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#admission-forms" class="nav-link" onclick="showSection('admission-forms')">
+                            <i class="fas fa-user-graduate"></i> Admission Forms
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact-forms" class="nav-link" onclick="showSection('contact-forms')">
+                            <i class="fas fa-envelope"></i> Contact Forms
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#analytics" class="nav-link" onclick="showSection('analytics')">
+                            <i class="fas fa-chart-line"></i> Analytics
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div class="header-title">
+                    <h1>Dashboard Overview</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn btn-primary" onclick="refreshData()">
+                        <i class="fas fa-sync"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3><i class="fas fa-user-graduate"></i> Total Admissions</h3>
+                    <div class="stat-number" id="totalAdmissions">0</div>
+                    <p>Applications received</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-envelope"></i> Total Contacts</h3>
+                    <div class="stat-number" id="totalContacts">0</div>
+                    <p>Inquiries received</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-clock"></i> Pending Actions</h3>
+                    <div class="stat-number" id="pendingActions">0</div>
+                    <p>Require attention</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-chart-line"></i> Recent Activity</h3>
+                    <div class="stat-number" id="recentActivity">0</div>
+                    <p>Last 24 hours</p>
+                </div>
+            </div>
+
+            <!-- Charts removed as requested -->
+
+            <!-- Recent Forms Table - Overview Section -->
+            <div class="recent-forms" id="overview-section">
+                <h2>Recent Form Submissions</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentFormsTable">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Admission Forms Sheet Section -->
+            <div class="section-content" id="admission-forms-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Admission Form Submissions</h2>
+                    <div class="sheet-actions">
+                        <button class="action-btn" onclick="exportAdmissionData()">
+                            <i class="fas fa-download"></i> Export to Excel
+                        </button>
+                        <button class="action-btn" onclick="printAdmissionSheet()">
+                            <i class="fas fa-print"></i> Print
+                        </button>
+                    </div>
+                </div>
+                <div class="admission-grid">
+                    <table class="data-table admission-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Student Name</th>
+                                <th>Father's Name</th>
+                                <th>Class</th>
+                                <th>Phone</th>
+                                <th>Previous School</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admissionFormsTable">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Contact Forms Sheet Section -->
+            <div class="contact-sheet section-content" id="contact-forms-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Contact Form Submissions</h2>
+                    <div class="sheet-actions">
+                        <button class="action-btn" onclick="exportContactData()">
+                            <i class="fas fa-download"></i> Export to Excel
+                        </button>
+                        <button class="action-btn" onclick="printContactSheet()">
+                            <i class="fas fa-print"></i> Print
+                        </button>
+                    </div>
+                </div>
+                <div class="contact-grid">
+                    <table class="data-table contact-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactFormsTable">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="form-data-manager.js"></script>
+    <script>
+        // Enhanced security check for authentication
+        function checkAuth() {
+            const isAuthenticated = sessionStorage.getItem('adminAuthenticated') === 'true' || 
+                                  localStorage.getItem('adminAuthenticated') === 'true';
+            const username = sessionStorage.getItem('adminUsername') || 
+                           localStorage.getItem('adminUsername');
+
+            if (!isAuthenticated || username !== 'icmshub.camon') {
+                // Clear any existing auth data
+                sessionStorage.removeItem('adminAuthenticated');
+                sessionStorage.removeItem('adminUsername');
+                localStorage.removeItem('adminAuthenticated');
+                localStorage.removeItem('adminUsername');
+                // Redirect to login
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        // Check authentication immediately
+        checkAuth();
+
+        // Also check periodically to ensure continuous authentication
+        setInterval(checkAuth, 5000);
+        // Dashboard JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            refreshData();
+        });
+
+        function initializeDashboard() {
+            // Charts removed — function reserved for future widget initializations.
+        }
+
+        function refreshData() {
+            // Get data from localStorage
+            const admissionForms = JSON.parse(localStorage.getItem('admissionForms') || '[]');
+            const contactForms = JSON.parse(localStorage.getItem('contactForms') || '[]');
+
+            // Update stats
+            document.getElementById('totalAdmissions').textContent = admissionForms.length;
+            document.getElementById('totalContacts').textContent = contactForms.length;
+            
+            const pendingCount = admissionForms.filter(f => f.status === 'New').length + 
+                               contactForms.filter(f => f.status === 'New').length;
+            document.getElementById('pendingActions').textContent = pendingCount;
+
+            // Calculate recent activity (last 24 hours)
+            const last24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
+            const recentCount = [...admissionForms, ...contactForms].filter(f => 
+                new Date(f.timestamp) > last24Hours
+            ).length;
+            document.getElementById('recentActivity').textContent = recentCount;
+
+            // Update recent forms table
+            updateRecentFormsTable([...admissionForms, ...contactForms]);
+        }
+
+        function updateRecentFormsTable(forms) {
+            const tbody = document.getElementById('recentFormsTable');
+            const recentForms = forms
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .slice(0, 10);
+
+            tbody.innerHTML = recentForms.map(form => `
+                <tr>
+                    <td>${form.id}</td>
+                    <td>${form.id.startsWith('AD') ? 'Admission' : 'Contact'}</td>
+                    <td>${new Date(form.timestamp).toLocaleDateString()}</td>
+                    <td>${form.studentName || form.name}</td>
+                    <td>
+                        <span class="status-badge status-${form.status?.toLowerCase() || 'new'}">
+                            ${form.status || 'New'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="action-btn" onclick="viewForm('${form.id}')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getLast7Days() {
+            const days = [];
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                days.push(date.toLocaleDateString('en-US', { weekday: 'short' }));
+            }
+            return days;
+        }
+
+        function getAdmissionTrend() {
+            const admissionForms = JSON.parse(localStorage.getItem('admissionForms') || '[]');
+            const last7Days = getLast7Days();
+            
+            return last7Days.map(day => {
+                return admissionForms.filter(form => {
+                    const formDay = new Date(form.timestamp)
+                        .toLocaleDateString('en-US', { weekday: 'short' });
+                    return formDay === day;
+                }).length;
+            });
+        }
+
+        function getContactDistribution() {
+            const contactForms = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const subjects = ['admission', 'academic', 'career', 'general'];
+            
+            return subjects.map(subject => 
+                contactForms.filter(form => 
+                    form.subject.toLowerCase().includes(subject)
+                ).length
+            );
+        }
+
+        function showSection(sectionId) {
+            // Update active navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+
+            // Update header title
+            document.querySelector('.header-title h1').textContent = 
+                sectionId.split('-').map(word => 
+                    word.charAt(0).toUpperCase() + word.slice(1)
+                ).join(' ');
+
+            // Hide all sections
+            document.querySelectorAll('.section-content, #overview-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show the selected section
+            if (sectionId === 'contact-forms') {
+                document.getElementById('contact-forms-section').style.display = 'block';
+                loadContactFormData();
+            } else if (sectionId === 'admission-forms') {
+                document.getElementById('admission-forms-section').style.display = 'block';
+                loadAdmissionFormData();
+            } else if (sectionId === 'overview') {
+                document.getElementById('overview-section').style.display = 'block';
+                refreshData();
+            } else {
+                document.getElementById('overview-section').style.display = 'block';
+            }
+        }
+
+        function loadAdmissionFormData() {
+            const admissionForms = JSON.parse(localStorage.getItem('admissionForms') || '[]');
+            const tbody = document.getElementById('admissionFormsTable');
+            
+            tbody.innerHTML = admissionForms
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .map(form => `
+                    <tr>
+                        <td>${new Date(form.timestamp).toLocaleDateString()}</td>
+                        <td>${form.studentName}</td>
+                        <td>${form.fatherName}</td>
+                        <td>${form.class || form.program}</td>
+                        <td>${form.phone || 'N/A'}</td>
+                        <td>${form.previousSchool || 'N/A'}</td>
+                        <td>${form.address}</td>
+                        <td>
+                            <span class="status-badge status-${form.status?.toLowerCase() || 'new'}">
+                                ${form.status || 'New'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="action-btn" onclick="viewForm('${form.id}')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        function exportAdmissionData() {
+            const admissionForms = JSON.parse(localStorage.getItem('admissionForms') || '[]');
+            const csvContent = "data:text/csv;charset=utf-8,"
+                + "Date,Student Name,Father's Name,Class/Program,Phone,Previous School,Address,Status\n"
+                + admissionForms.map(form => {
+                    return `${new Date(form.timestamp).toLocaleDateString()},`
+                        + `"${form.studentName}",`
+                        + `"${form.fatherName}",`
+                        + `"${form.class || form.program}",`
+                        + `"${form.phone || ''}",`
+                        + `"${form.previousSchool || ''}",`
+                        + `"${form.address}",`
+                        + `${form.status || 'New'}`;
+                }).join("\n");
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "admission_forms.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function printAdmissionSheet() {
+            window.print();
+        }
+
+        function loadContactFormData() {
+            const contactForms = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const tbody = document.getElementById('contactFormsTable');
+            
+            tbody.innerHTML = contactForms
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .map(form => `
+                    <tr>
+                        <td>${new Date(form.timestamp).toLocaleDateString()}</td>
+                        <td>${form.name}</td>
+                        <td>${form.email}</td>
+                        <td>${form.phone || 'N/A'}</td>
+                        <td>${form.subject}</td>
+                        <td>
+                            <div class="message-preview" title="${form.message}">
+                                ${form.message.substring(0, 50)}${form.message.length > 50 ? '...' : ''}
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-${form.status?.toLowerCase() || 'new'}">
+                                ${form.status || 'New'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="action-btn" onclick="viewContactDetails('${form.id}')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        function viewContactDetails(id) {
+            const contactForms = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const form = contactForms.find(f => f.id === id);
+            if (!form) return;
+            
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Contact Form Details</h2>
+                        <button class="close-btn" onclick="this.closest('.modal-overlay').remove()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <h3>Contact Form Details</h3>
+                        <p><strong>ID:</strong> ${form.id}</p>
+                        <p><strong>Date:</strong> ${new Date(form.timestamp).toLocaleString()}</p>
+                        <p><strong>Name:</strong> ${form.name}</p>
+                        <p><strong>Email:</strong> ${form.email}</p>
+                        <p><strong>Phone:</strong> ${form.phone || 'N/A'}</p>
+                        <p><strong>Subject:</strong> ${form.subject}</p>
+                        <p><strong>Message:</strong> ${form.message}</p>
+                        <p><strong>Status:</strong> ${form.status || 'New'}</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="action-btn" onclick="this.closest('.modal-overlay').remove()">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+        }
+
+        function exportContactData() {
+            const contactForms = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "Date,Name,Email,Phone,Subject,Message,Status\n"
+                + contactForms.map(form => {
+                    return `${new Date(form.timestamp).toLocaleDateString()},`
+                        + `"${form.name}",`
+                        + `"${form.email}",`
+                        + `"${form.phone || ''}",`
+                        + `"${form.subject}",`
+                        + `"${form.message.replace(/"/g, '""')}",`
+                        + `${form.status || 'New'}`;
+                }).join("\n");
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "contact_forms.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function printContactSheet() {
+            window.print();
+        }
+
+        function showModal(content) {
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = content;
+            document.body.appendChild(overlay);
+        }
+
+        function closeModal() {
+            const overlay = document.querySelector('.modal-overlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+
+        function viewForm(id) {
+            // Try to find in contact forms first
+            const contactForms = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const admissionForms = JSON.parse(localStorage.getItem('admissionForms') || '[]');
+            
+            const contactForm = contactForms.find(f => f.id === id);
+            const admissionForm = admissionForms.find(f => f.id === id);
+            
+            if (contactForm) {
+                showContactFormDetails(contactForm);
+            } else if (admissionForm) {
+                showAdmissionFormDetails(admissionForm);
+            }
+        }
+
+        function showContactFormDetails(form) {
+            const modalContent = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Contact Form Details</h2>
+                        <span class="close-modal" onclick="closeModal()">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-details">
+                            <div class="detail-row">
+                                <label>Name:</label>
+                                <span>${form.name}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Email:</label>
+                                <span>${form.email}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Phone:</label>
+                                <span>${form.phone || 'N/A'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Subject:</label>
+                                <span>${form.subject}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Message:</label>
+                                <span>${form.message}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Date:</label>
+                                <span>${new Date(form.timestamp).toLocaleString()}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Status:</label>
+                                <span class="status-badge status-${form.status?.toLowerCase() || 'new'}">
+                                    ${form.status || 'New'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="status-controls">
+                            <select id="statusSelect" class="status-select">
+                                <option value="New" ${!form.status || form.status === 'New' ? 'selected' : ''}>New</option>
+                                <option value="In Review" ${form.status === 'In Review' ? 'selected' : ''}>In Review</option>
+                                <option value="Resolved" ${form.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+                                <option value="Closed" ${form.status === 'Closed' ? 'selected' : ''}>Closed</option>
+                            </select>
+                            <button onclick="updateContactStatus('${form.id}')" class="update-status-btn">
+                                Update Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            showModal(modalContent);
+        }
+
+        function showAdmissionFormDetails(form) {
+            const modalContent = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Admission Form Details</h2>
+                        <span class="close-modal" onclick="closeModal()">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-details">
+                            <div class="detail-row">
+                                <label>Student Name:</label>
+                                <span>${form.studentName}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Father's Name:</label>
+                                <span>${form.fatherName}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Mother's Name:</label>
+                                <span>${form.motherName || 'N/A'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Date of Birth:</label>
+                                <span>${form.dob || 'N/A'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Class/Program:</label>
+                                <span>${form.class || form.program}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Previous School:</label>
+                                <span>${form.previousSchool || 'N/A'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Phone:</label>
+                                <span>${form.phone || 'N/A'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Email:</label>
+                                <span>${form.email || 'N/A'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Address:</label>
+                                <span>${form.address}</span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Status:</label>
+                                <span class="status-badge status-${form.status?.toLowerCase() || 'new'}">
+                                    ${form.status || 'New'}
+                                </span>
+                            </div>
+                            <div class="detail-row">
+                                <label>Submission Date:</label>
+                                <span>${new Date(form.timestamp).toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="status-controls">
+                            <select id="statusSelect" class="status-select">
+                                <option value="New" ${!form.status || form.status === 'New' ? 'selected' : ''}>New</option>
+                                <option value="In Review" ${form.status === 'In Review' ? 'selected' : ''}>In Review</option>
+                                <option value="Accepted" ${form.status === 'Accepted' ? 'selected' : ''}>Accepted</option>
+                                <option value="Rejected" ${form.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                            </select>
+                            <button onclick="updateAdmissionStatus('${form.id}')" class="update-status-btn">
+                                Update Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            showModal(modalContent);
+        }
+
+        function updateAdmissionStatus(id) {
+            const newStatus = document.getElementById('statusSelect').value;
+            const admissionForms = JSON.parse(localStorage.getItem('admissionForms') || '[]');
+            const formIndex = admissionForms.findIndex(f => f.id === id);
+            
+            if (formIndex !== -1) {
+                admissionForms[formIndex].status = newStatus;
+                localStorage.setItem('admissionForms', JSON.stringify(admissionForms));
+                loadAdmissionFormData(); // Refresh the table
+                closeModal();
+            }
+        }
+
+        function updateContactStatus(id) {
+            const newStatus = document.getElementById('statusSelect').value;
+            const contactForms = JSON.parse(localStorage.getItem('contactForms') || '[]');
+            const formIndex = contactForms.findIndex(f => f.id === id);
+            
+            if (formIndex !== -1) {
+                contactForms[formIndex].status = newStatus;
+                localStorage.setItem('contactForms', JSON.stringify(contactForms));
+                loadContactFormData(); // Refresh the table
+                closeModal();
+            }
+        }
+    </script>
+    <script>
+        // Mobile nav toggle: open/close the top nav on small screens
+        (function(){
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            if (!navToggle || !navMenu) return;
+
+            navToggle.addEventListener('click', function(){
+                const opened = navMenu.classList.toggle('open');
+                this.setAttribute('aria-expanded', opened ? 'true' : 'false');
+                // animate hamburger to X (optional)
+                this.classList.toggle('open', opened);
+            });
+
+            // Close mobile menu when a nav item is clicked
+            document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navMenu.classList.contains('open')) {
+                        navMenu.classList.remove('open');
+                        navToggle.setAttribute('aria-expanded', 'false');
+                        navToggle.classList.remove('open');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

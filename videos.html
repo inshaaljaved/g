@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <style>
+        /* Video thumbnail button */
+        .video-thumb {
+            position: relative;
+            cursor: pointer;
+            display: block;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        .video-thumb img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-thumb .play-overlay {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 12px 14px;
+            border-radius: 50%;
+            font-size: 18px;
+        }
+
+        .video-thumb:focus {
+            outline: 3px solid #3182ce;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="fscs-navbar">
+        <div class="fscs-navbar-container">
+            <div class="fscs-navbar-logo">
+                <a href="index.html">
+                    <img src="logo.png" alt="ICMS Education System" class="fscs-logo-img">
+                </a>
+            </div>
+            <button class="navbar-hamburger" id="navbarHamburger" aria-label="Open menu">
+                <span class="bar bar1"></span>
+                <span class="bar bar2"></span>
+                <span class="bar bar3"></span>
+            </button>
+            <ul class="fscs-navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="icmabout.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="#">Admission</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admis-proce.html">Admission Procedure</a></li>
+                        <li><a href="feesses.html">Fee Structure</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Academics</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="princ-val.html">Principal Value Programmes</a></li>
+                        <li><a href="invest-tech.html">Investment in Technologies</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Blog</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="campus-act.html">Campus Activities</a></li>
+                        <li><a href="branches.html">Campuses</a></li>
+                        <li><a href="videos.html">Gallery</a></li>
+                <li><a href="news-events.html">News & Events</a></li>
+            </ul>
+            </li>
+            <li><a href="faculties.html">Facilities</a></li>
+
+            <li><a href="contact-us.html">Contact us</a></li>
+            <li class="navbar-contact-mobile">
+                <div class="fscs-navbar-contact">
+                    <span class="fscs-navbar-phone-icon">
+                        <!-- Unique phone icon SVG in white -->
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M17.472 14.382a1.2 1.2 0 0 0-1.2-.28l-2.2.73a15.054 15.054 0 0 1-6.03-6.03l.73-2.2a1.2 1.2 0 0 0-.28-1.2L6.09 3.62A1.2 1.2 0 0 0 4.8 3.2C3.92 3.2 3.2 3.92 3.2 4.8c0 9.04 7.36 16.4 16.4 16.4.88 0 1.6-.72 1.6-1.6a1.2 1.2 0 0 0-.42-.89l-2.01-1.68z" />
+                        </svg>
+                    </span>
+                    <span class="fscs-navbar-phone-text"><b>+92 333-9119145</b></span>
+                </div>
+            </li>
+            </ul>
+            <div class="fscs-navbar-contact">
+                <span class="fscs-navbar-phone-icon">
+                    <!-- Unique phone icon SVG in white -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M17.472 14.382a1.2 1.2 0 0 0-1.2-.28l-2.2.73a15.054 15.054 0 0 1-6.03-6.03l.73-2.2a1.2 1.2 0 0 0-.28-1.2L6.09 3.62A1.2 1.2 0 0 0 4.8 3.2C3.92 3.2 3.2 3.92 3.2 4.8c0 9.04 7.36 16.4 16.4 16.4.88 0 1.6-.72 1.6-1.6a1.2 1.2 0 0 0-.42-.89l-2.01-1.68z" />
+                    </svg>
+                </span>
+                <span class="fscs-navbar-phone-text"><b>+92 333-9119145</b></span>
+            </div>
+    </nav>
+
+    <!-- Social Media Icons Bar -->
+    <div class="social-icons-bar">
+        <a href="https://www.facebook.com/ICMSChairman/" class="social-icon facebook" target="_blank" rel="noopener">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com/ICMSChairman" class="social-icon twitter" target="_blank" rel="noopener">
+            <i class="fab fa-twitter"></i>
+        </a>
+
+        <a href="https://www.youtube.com/channel/UCIMD0HHE9L97RqpZ3jfWG8w/featuredtps://youtube.com/"
+            class="social-icon youtube" target="_blank" rel="noopener">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="mailto:info@icms.edu.pk" class="social-icon envelope">
+            <i class="fas fa-envelope"></i>
+        </a>
+        <a href="https://wa.me/923339119145" class="social-icon whatsapp" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    
+    <!-- Campus Highlights: Mini Slider -->
+    <section class="campus-mini slide-in-right" aria-labelledby="campus-mini-heading">
+        <div class="cg-new-inner">
+            <h2 class="cg-new-title" id="campus-gallery-heading">ICMS Campus Showcase</h2>
+            <p class="cg-new-subtitle">Experience the excellence of our campus facilities and environment</p>
+        <div class="cm-inner">
+            <div class="cm-slider" data-autoplay="true">
+                <button class="cm-arrow cm-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="cm-viewport">
+                    <div class="cm-slides">
+                        <article class="cm-slide active">
+                            <img src="IMG1.jpg" alt="Library highlight">
+                            <div class="cm-caption">Quiet, modern library spaces</div>
+                        </article>
+                        <article class="cm-slide">
+                            <img src="IMG2.jpg" alt="ICT Lab highlight">
+                            <div class="cm-caption">State-of-the-art ICT labs</div>
+                        </article>
+                        <article class="cm-slide"> 
+                            <img src="IMG3.jpg" alt="Campus life">
+                            <div class="cm-caption">Vibrant student life</div>
+                        </article>
+                         <article class="cm-slide">
+                            <img src="WhatsApp Image 2025-10-17 at 21.22.12_4e980138.jpg" alt="Campus life">
+                            <div class="cm-caption">Vibrant student life</div>
+                        </article>
+                    </div>
+                </div>
+                <button class="cm-arrow cm-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+       <!-- Activities Gallery: Mini Slider -->
+       <section class="activities-gallery fade-in" aria-labelledby="activities-gallery-heading">
+        <div class="ag-inner">
+            <h2 class="ag-title" id="activities-gallery-heading">Student Life & Events</h2>
+            <p class="ag-subtitle">Celebrating memorable moments and achievements at ICMS</p>
+            <div class="ag-slider" data-autoplay="true">
+                <button class="ag-arrow ag-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="ag-viewport">
+                    <div class="ag-slides">
+                        <article class="ag-slide active">
+                            <img src="group.jpg" alt="Student Activities">
+                            <div class="ag-caption">Engaging student activities and events</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="grils.jpg" alt="Campus Events">
+                            <div class="ag-caption">Exciting campus events and celebrations</div>
+                        </article>
+                        <article class="ag-slide"> 
+                            <img src="irls.jpg" alt="Student Life">
+                            <div class="ag-caption">Vibrant student life and community</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="culture.jpg" alt="Campus Activities">
+                            <div class="ag-caption">Diverse campus activities and programs</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="arts.jpg" alt="Student Engagement">
+                            <div class="ag-caption">Active student engagement and participation</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="milad.jpg" alt="Campus Life">
+                            <div class="ag-caption">Beautiful campus life and environment</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="madl.jpg" alt="Student Success">
+                            <div class="ag-caption">Student success and achievement stories</div>
+                        </article>
+                    </div>
+                </div>
+                <button class="ag-arrow ag-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+    
+       <!-- Activities Gallery: Mini Slider -->
+       <section class="activities-gallery fade-in" aria-labelledby="activities-gallery-heading">
+        <div class="ag-inner">
+            <h2 class="ag-title" id="activities-gallery-heading">Primary Section Activities</h2>
+            <p class="ag-subtitle">at ICMS School</p>
+            <div class="ag-slider" data-autoplay="true">
+                <button class="ag-arrow ag-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="ag-viewport">
+                    <div class="ag-slides">
+                        <article class="ag-slide active">
+                            <img src="sd1.jpg" alt="Student Activities">
+                            <div class="ag-caption">Engaging student activities and events</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="sd2.jpg" alt="Campus Events">
+                            <div class="ag-caption">Exciting campus events and celebrations</div>
+                        </article>
+                        <article class="ag-slide"> 
+                            <img src="sd3.jpg" alt="Student Life">
+                            <div class="ag-caption">Vibrant student life and community</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="sd4.jpg" alt="Campus Activities">
+                            <div class="ag-caption">Diverse campus activities and programs</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="sd5.jpg" alt="Student Engagement">
+                            <div class="ag-caption">Active student engagement and participation</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="sd6.jpg" alt="Campus Life">
+                            <div class="ag-caption">Beautiful campus life and environment</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="sd4.jpg" alt="Student Success">
+                            <div class="ag-caption">Student success and achievement stories</div>
+                        </article>
+                    </div>
+                </div>
+                <button class="ag-arrow ag-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+    
+       <!-- Activities Gallery: Mini Slider -->
+       <section class="activities-gallery fade-in" aria-labelledby="activities-gallery-heading">
+        <div class="ag-inner">
+            <h2 class="ag-title" id="activities-gallery-heading">College Section Activities</h2>
+            <p class="ag-subtitle">at ICMS College</p>
+            <div class="ag-slider" data-autoplay="true">
+                <button class="ag-arrow ag-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="ag-viewport">
+                    <div class="ag-slides">
+                        <article class="ag-slide active">
+                            <img src="ssd1.jpg" alt="Student Activities">
+                            <div class="ag-caption">Engaging student activities and events</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="ssd2.jpg" alt="Campus Events">
+                            <div class="ag-caption">Exciting campus events and celebrations</div>
+                        </article>
+                        <article class="ag-slide"> 
+                            <img src="ssd3.jpg" alt="Student Life">
+                            <div class="ag-caption">Vibrant student life and community</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="sd4.jpg" alt="Campus Activities">
+                            <div class="ag-caption">Diverse campus activities and programs</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="sd5.jpg" alt="Student Engagement">
+                            <div class="ag-caption">Active student engagement and participation</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="ssd3.jpg" alt="Campus Life">
+                            <div class="ag-caption">Beautiful campus life and environment</div>
+                        </article>
+                        <article class="ag-slide">
+                            <img src="ssd5.jpg" alt="Student Success">
+                            <div class="ag-caption">Student success and achievement stories</div>
+                        </article>
+                    </div>
+                </div>
+                <button class="ag-arrow ag-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+    <!-- Campus Life Section -->
+    <section class="video-section">
+        <div class="video-container">
+            <i class="fas fa-graduation-cap section-icon"></i>
+            <h2 class="section-title">Campus Life at ICMS</h2>
+            <p class="section-description">Experience the vibrant atmosphere and daily life at ICMS through our
+                collection of campus videos.</p>
+
+            <div class="video-grid">
+                <div class="video-thumb" data-youtube-id="3SIlyygdtdI" role="button" tabindex="0" aria-label="Play video: A Day in ICMS">
+                    <img src="https://i.ytimg.com/vi/3SIlyygdtdI/hqdefault.jpg" alt="A Day in ICMS thumbnail">
+                    <div class="play-overlay"><i class="fas fa-play"></i></div>
+                </div>
+                 <div class="video-info">
+                     <h3 class="video-title">A Day in ICMS</h3>
+                     <p class="video-description">Follow our students through a typical day at ICMS, experiencing
+                         classes, activities, and campus life.</p>
+                 </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Excellence Section -->
+    <section class="video-section">
+        <div class="video-container">
+            <i class="fas fa-book-reader section-icon"></i>
+            <h2 class="section-title">Academic Excellence</h2>
+            <p class="section-description">Discover our commitment to academic excellence and innovative teaching
+                methodologies.</p>
+
+            <div class="video-grid">
+                <div class="video-card">
+                <div class="video-thumb" data-youtube-id="KR66OufSviQ" role="button" tabindex="0" aria-label="Play video: Learning at ICMS">
+                    <img src="https://i.ytimg.com/vi/KR66OufSviQ/hqdefault.jpg" alt="Learning at ICMS thumbnail">
+                    <div class="play-overlay"><i class="fas fa-play"></i></div>
+                </div>
+                 <div class="video-info">
+                     <h3 class="video-title">Learning at ICMS</h3>
+                     <p class="video-description">Experience our interactive learning environment and innovative
+                         teaching methods.</p>
+                 </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Activities Section -->
+    <section class="video-section">
+        <div class="video-container">
+            <i class="fas fa-users section-icon"></i>
+            <h2 class="section-title">Student Activities</h2>
+            <p class="section-description">Watch our students engage in various extracurricular activities and events
+                that shape their personality.</p>
+
+           
+                <div class="video-thumb" data-youtube-id="7Wig5U1z0iE" role="button" tabindex="0" aria-label="Play video: Sports & Games">
+                    <img src="https://i.ytimg.com/vi/7Wig5U1z0iE/hqdefault.jpg" alt="Sports & Games thumbnail">
+                    <div class="play-overlay"><i class="fas fa-play"></i></div>
+                </div>
+                 <div class="video-info">
+                     <h3 class="video-title">Sports & Games</h3>
+                     <p class="video-description">See our students excel in various sports and athletic competitions.
+                     </p>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="video-section">
+        <div class="video-container">
+            <i class="fas fa-star section-icon"></i>
+            <h2 class="section-title">Success Stories</h2>
+            <p class="section-description">Hear from our alumni and successful students about their journey at ICMS.</p>
+
+
+                <div class="video-card">
+                <div class="video-thumb" data-youtube-id="OvnvSY-YSdA" role="button" tabindex="0" aria-label="Play video: Student Achievements">
+                    <img src="https://i.ytimg.com/vi/OvnvSY-YSdA/hqdefault.jpg" alt="Student Achievements thumbnail">
+                    <div class="play-overlay"><i class="fas fa-play"></i></div>
+                </div>
+                 <div class="video-info">
+                     <h3 class="video-title">Student Achievements</h3>
+                     <p class="video-description">Celebrating the remarkable achievements of our current students.</p>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+
+                    <img src="logo.png" alt="ICMS Logo" class="logo-img">
+
+                    <p class="footer-description">
+                        Empowering students with quality education and innovative learning experiences.
+                        Building tomorrow's leaders through excellence in academics and character development.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/ICMSChairman/" class="social-link" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/ICMSChairman" class="social-link" aria-label="Twitter">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCIMD0HHE9L97RqpZ3jfWG8w/featured" class="social-link"
+                            aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="icmabout.html">About Us</a></li>
+                        <li><a href="train-proce.html">Academics</a></li>
+                        <li><a href="admis-proce.html">Admissions</a></li>
+                        <li><a href="faculties.html">Facilities</a></li>
+                        <li><a href="news-events.html">News & Events</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Academics</h4>
+                    <ul class="footer-links">
+                        <li><a href="princ-val.html">Principal Value Programmes</a></li>
+                        <li><a href="train-proce.html">Trainings Process</a></li>
+                        <li><a href="invest-tech.html">Investment in Technologies</a></li>
+                        <li><a href="quality-assu.html">Quality Assurance</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span>Address</span>
+                                <p>Peshawar,Paksitan</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span>Phone</span>
+                                <p>+92 333-9119145</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span>Email</span>
+                                <p>info@icms.edu.pk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        &copy; 2025 ICMS. All rights reserved. |
+                        <a href="#privacy">Privacy Policy</a> |
+                        <a href="#terms">Terms of Service</a>
+                    </p>
+                    <div class="footer-badges">
+                        <span class="badge">Accredited</span>
+                        <span class="badge">ISO Certified</span>
+                        <span class="badge">Quality Assured</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="them.js"></script>
+    <script src="sliders.js"></script>
+    <script>
+        // Replace thumbnail with iframe on click or keyboard (Enter / Space)
+        (function () {
+            function createIframe(id) {
+                var iframe = document.createElement('iframe');
+                iframe.className = 'video-frame';
+                iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1';
+                iframe.setAttribute('title', 'YouTube video player');
+                iframe.setAttribute('frameborder', '0');
+                iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+                iframe.setAttribute('allowfullscreen', '');
+                return iframe;
+            }
+            function setupThumb(el) {
+                el.addEventListener('click', function () {
+                    var id = el.dataset.youtubeId;
+                    if (!id) return;
+                    el.replaceWith(createIframe(id));
+                });
+                el.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        el.click();
+                    }
+                });
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('.video-thumb').forEach(setupThumb);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <nav class="fscs-navbar">
+        <div class="fscs-navbar-container">
+            <div class="fscs-navbar-logo">
+                <a href="index.html">
+                    <img src="logo.png" alt="ICMS Education System" class="fscs-logo-img">
+                </a>
+            </div>
+            <button class="navbar-hamburger" id="navbarHamburger" aria-label="Open menu">
+                <span class="bar bar1"></span>
+                <span class="bar bar2"></span>
+                <span class="bar bar3"></span>
+            </button>
+            <ul class="fscs-navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="icmabout.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="#">Admission</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admis-proce.html">Admission Procedure</a></li>
+                        <li><a href="feesses.html">Fee Structure</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Academics</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="princ-val.html">Principal Value Programmes</a></li>
+                        <li><a href="invest-tech.html">Investment in Technologies</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Blog</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="campus-act.html">Campus Activities</a></li>
+                        <li><a href="branches.html">Campuses</a></li>
+                        <li><a href="videos.html">Gallery</a></li>
+                        <li><a href="news-events.html">News & Events</a></li>
+                    </ul>
+                </li>
+                <li><a href="faculties.html">Facilities</a></li>
+               
+                <li><a href="contact-us.html">Contact us</a></li>
+                <li class="navbar-contact-mobile">
+                    <div class="fscs-navbar-contact">
+                        <span class="fscs-navbar-phone-icon">
+                            <!-- Unique phone icon SVG in white -->
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.472 14.382a1.2 1.2 0 0 0-1.2-.28l-2.2.73a15.054 15.054 0 0 1-6.03-6.03l.73-2.2a1.2 1.2 0 0 0-.28-1.2L6.09 3.62A1.2 1.2 0 0 0 4.8 3.2C3.92 3.2 3.2 3.92 3.2 4.8c0 9.04 7.36 16.4 16.4 16.4.88 0 1.6-.72 1.6-1.6a1.2 1.2 0 0 0-.42-.89l-2.01-1.68z"/>
+                            </svg>
+                        </span>
+                        <span class="fscs-navbar-phone-text"><b>+92 333-9119145</b></span>
+                    </div>
+                </li>
+            </ul>
+            <div class="fscs-navbar-contact">
+                <span class="fscs-navbar-phone-icon">
+                        <!-- Unique phone icon SVG in white -->
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382a1.2 1.2 0 0 0-1.2-.28l-2.2.73a15.054 15.054 0 0 1-6.03-6.03l.73-2.2a1.2 1.2 0 0 0-.28-1.2L6.09 3.62A1.2 1.2 0 0 0 4.8 3.2C3.92 3.2 3.2 3.92 3.2 4.8c0 9.04 7.36 16.4 16.4 16.4.88 0 1.6-.72 1.6-1.6a1.2 1.2 0 0 0-.42-.89l-2.01-1.68z"/>
+                        </svg>
+                    </span>
+                    <span class="fscs-navbar-phone-text"><b>+92 333-9119145</b></span>
+                </div>
+        </nav>
+
+          <!-- Social Media Icons Bar -->
+    <div class="social-icons-bar">
+        <a href="https://www.facebook.com/ICMSChairman/" class="social-icon facebook" target="_blank" rel="noopener">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com/ICMSChairman" class="social-icon twitter" target="_blank" rel="noopener">
+            <i class="fab fa-twitter"></i>
+        </a>
+        
+        <a href="https://www.youtube.com/channel/UCIMD0HHE9L97RqpZ3jfWG8w/featuredtps://youtube.com/" class="social-icon youtube" target="_blank" rel="noopener">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="mailto:info@icms.edu.pk" class="social-icon envelope">
+            <i class="fas fa-envelope"></i>
+        </a>
+         <a href="https://wa.me/923339119145" class="social-icon whatsapp" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+
+
+<!-- Admission Process Cards -->
+<h2 class="animate fade-in-up" style="text-align: center; color: rgb(0, 62, 120); font-size: 2.5rem; margin: 3rem 0 1rem;">ICMS ADMISSION PROCESS</h2>
+<p class="animate fade-in-up delay-200" style="text-align: center; color: #64748b; margin-bottom: 3rem;">The admission process comprises following steps.</p>
+
+<div class="process-cards reveal">
+    <div class="process-progress"></div>
+    
+    <div class="process-card">
+        <span class="process-step">Step 1</span>
+        <div class="process-number">01</div>
+        <h3 class="process-title">Applying Online</h3>
+        <p class="process-description">We encourage you to submit your application as soon as possible after August 15, 2017, and well before the September 1, 2017, deadline.</p>
+    </div>
+
+    <div class="process-card">
+        <span class="process-step">Step 2</span>
+        <div class="process-number">02</div>
+        <h3 class="process-title">Submitting Applications</h3>
+        <p class="process-description">You can Apply Online Or Visit Our Nearest Branch and Complete All Documents Required for Admission and Apply For Your Future Career.</p>
+    </div>
+
+    <div class="process-card">
+        <span class="process-step">Step 3</span>
+        <div class="process-number">03</div>
+        <h3 class="process-title">Checking your application</h3>
+        <p class="process-description">When we receive your application, it takes several Days to process materials and submit to the Admissions Committee.</p>
+    </div>
+
+    <div class="process-card">
+        <span class="process-step">Step 4</span>
+        <div class="process-number">04</div>
+        <h3 class="process-title">Application Review</h3>
+        <p class="process-description">The Admissions Committee reviews applications roughly in order of completion. Each application is considered in its entirety.</p>
+    </div>
+
+    <div class="process-card">
+        <span class="process-step">Step 5</span>
+        <div class="process-number">05</div>
+        <h3 class="process-title">Interviews</h3>
+        <p class="process-description">During the application review process you may be invited to interview. These interviews will happen throughout the admissions cycle.</p>
+    </div>
+
+    <div class="process-card">
+        <span class="process-step">Step 6</span>
+        <div class="process-number">06</div>
+        <h3 class="process-title">Decisions</h3>
+        <p class="process-description">We will make every effort to deliver a decision on your application as soon as possible. An applicant who is offered admission will be notified immediately.</p>
+    </div>
+</div>
+
+        
+
+    <!-- Admission Requirements Section -->
+<section class="admission-requirements-section reveal" style="padding: 4rem 2rem; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
+    <div class="container" style="max-width: 1200px; margin: 0 auto;">
+        <h2 class="section-title animate fade-in-up" style="text-align: center; color: rgb(0, 62, 120); font-size: 2.5rem; margin-bottom: 3rem;">
+            Admission Requirements & Procedure
+        </h2>
+
+        <div class="admission-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+            <!-- Left side - Requirements List -->
+            <div class="requirements-list animate fade-in-left" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                <h3 style="color: rgb(0, 62, 120); margin-bottom: 1.5rem; font-size: 1.5rem;">Required Documents</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; display: flex; align-items: start; gap: 1rem;">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-top: 0.25rem;"></i>
+                        <span>2 passport-sized photographs of the candidate</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: start; gap: 1rem;">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-top: 0.25rem;"></i>
+                        <span>National identity card of the father/guardian</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: start; gap: 1rem;">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-top: 0.25rem;"></i>
+                        <span>Birth certificate</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: start; gap: 1rem;">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-top: 0.25rem;"></i>
+                        <span>Previous school's leaving certificate (if applicable)</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: start; gap: 1rem;">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-top: 0.25rem;"></i>
+                        <span>Previous school's report card</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right side - Procedure Steps -->
+            <div class="procedure-steps animate fade-in-right" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                <h3 style="color: rgb(0, 62, 120); margin-bottom: 1.5rem; font-size: 1.5rem;">Admission Process</h3>
+                <div class="steps">
+                    <div class="step" style="margin-bottom: 1.5rem; padding-left: 2rem; position: relative;">
+                        <span style="position: absolute; left: 0; width: 24px; height: 24px; background: rgb(0, 62, 120); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">1</span>
+                        <p style="margin: 0;">A copy of prospectus can be obtained from the school during office working hours.</p>
+                    </div>
+                    <div class="step" style="margin-bottom: 1.5rem; padding-left: 2rem; position: relative;">
+                        <span style="position: absolute; left: 0; width: 24px; height: 24px; background: rgb(0, 62, 120); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">2</span>
+                        <p style="margin: 0;">We believe in education for all, so entry test is taken from the students through which it is determined where the child stands and what should be his goals for future.</p>
+                    </div>
+                    <div class="step" style="margin-bottom: 1.5rem; padding-left: 2rem; position: relative;">
+                        <span style="position: absolute; left: 0; width: 24px; height: 24px; background: rgb(0, 62, 120); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">3</span>
+                        <p style="margin: 0;">Interview of the child and the parent.</p>
+                    </div>
+                    <div class="step" style="margin-bottom: 1.5rem; padding-left: 2rem; position: relative;">
+                        <span style="position: absolute; left: 0; width: 24px; height: 24px; background: rgb(0, 62, 120); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">4</span>
+                        <p style="margin: 0;">Admission is granted on approval by the admission committee.</p>
+                    </div>
+                </div>
+
+                <div class="re-admission-info" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
+                    <h4 style="color: rgb(0, 62, 120); margin-bottom: 1rem;">Re-Admission Procedure</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.75rem; display: flex; align-items: start; gap: 1rem;">
+                            <i class="fas fa-info-circle" style="color: #3b82f6; margin-top: 0.25rem;"></i>
+                            <span>A student once suspended from the school will be re-admitted as per the following criteria.</span>
+                        </li>
+                        <li style="margin-bottom: 0.75rem; display: flex; align-items: start; gap: 1rem;">
+                            <i class="fas fa-info-circle" style="color: #3b82f6; margin-top: 0.25rem;"></i>
+                            <span>He/she may be re-admitted at the discretion of the Principal after the payment of Rs. 15,000/- (Re-admission).</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Unique Professional Section -->
+<section class="simple-info-section reveal">
+  <div class="simple-info-container">
+    <div class="simple-info-image animate fade-in-left">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Professional Education">
+    </div>
+    <div class="simple-info-content animate fade-in-right">
+      <h2 class="simple-info-title">Why Choose ICMS?</h2>
+      <p class="simple-info-desc">
+        Experience a modern, student-focused environment with expert faculty, innovative learning, and a commitment to your success. Our programs are designed to help you grow, achieve, and lead.
+      </p>
+      <ul class="simple-info-list">
+        <li class="animate fade-in-right delay-200"><i class="fa-solid fa-check"></i> Modern Facilities</li>
+        <li class="animate fade-in-right delay-300"><i class="fa-solid fa-check"></i> Expert Faculty</li>
+        <li class="animate fade-in-right delay-400"><i class="fa-solid fa-check"></i> Career Guidance</li>
+        <li class="animate fade-in-right delay-500"><i class="fa-solid fa-check"></i> Supportive Community</li>
+      </ul>
+      <a href="admis-proce.html" class="simple-info-btn animate fade-in-up delay-600">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    
+                        <img src="logo.png" alt="ICMS Logo" class="logo-img">
+
+                    <p class="footer-description">
+                        Empowering students with quality education and innovative learning experiences. 
+                        Building tomorrow's leaders through excellence in academics and character development.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/ICMSChairman/" class="social-link" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/ICMSChairman" class="social-link" aria-label="Twitter">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCIMD0HHE9L97RqpZ3jfWG8w/featured" class="social-link" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="icmabout.html">About Us</a></li>
+                        <li><a href="train-proce.html">Academics</a></li>
+                        <li><a href="admis-proce.html">Admissions</a></li>
+                        <li><a href="faculties.html">Facilities</a></li>
+                        <li><a href="news-events.html">News & Events</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Academics</h4>
+                    <ul class="footer-links">
+                        <li><a href="princ-val.html">Principal Value Programmes</a></li>
+                        <li><a href="train-proce.html">Trainings Process</a></li>
+                        <li><a href="invest-tech.html">Investment in Technologies</a></li>
+                        <li><a href="quality-assu.html">Quality Assurance</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span>Address</span>
+                                <p>Peshawar,Paksitan</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span>Phone</span>
+                                <p>+92 333-9119145</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span>Email</span>
+                                <p>info@icms.edu.pk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        &copy; 2025 ICMS. All rights reserved. | 
+                        <a href="#privacy">Privacy Policy</a> | 
+                        <a href="#terms">Terms of Service</a>
+                    </p>
+                    <div class="footer-badges">
+                        <span class="badge">Accredited</span>
+                        <span class="badge">ISO Certified</span>
+                        <span class="badge">Quality Assured</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+ 
+     <script src="them.js"></script>
+</body>
+</html>
+
+
+
+
+

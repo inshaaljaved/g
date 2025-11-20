@@ -1,0 +1,362 @@
+/* Modern Form Styles */
+.admission-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    min-height: 100vh;
+}
+
+.admission-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Improved Header Styles */
+.admission-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    position: relative;
+}
+
+.admission-header h1 {
+    color: rgb(0,62,120);
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.admission-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: rgb(0,62,120);
+    border-radius: 2px;
+}
+
+.admission-header p {
+    color: #4a5568;
+    max-width: 800px;
+    margin: 1.5rem auto 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Enhanced Form Layout */
+.admission-form-wrap {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 3rem;
+    align-items: start;
+    position: relative;
+}
+
+.admission-form {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,62,120,0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.admission-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, rgb(0,62,120), #2563eb);
+}
+
+/* Improved Form Groups */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: rgb(0,62,120);
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+}
+
+/* Enhanced Input Styles */
+.admission-form input[type="text"],
+.admission-form input[type="tel"],
+.admission-form input[type="email"],
+.admission-form input[type="date"],
+.admission-form select,
+.admission-form textarea {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #1a202c;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+.admission-form input:focus,
+.admission-form select:focus,
+.admission-form textarea:focus {
+    outline: none;
+    border-color: rgb(0,62,120);
+    box-shadow: 0 0 0 3px rgba(0,62,120,0.1);
+    background: white;
+}
+
+/* Placeholder Styling */
+.admission-form input::placeholder,
+.admission-form textarea::placeholder {
+    color: #a0aec0;
+}
+
+/* Select Element Styling */
+.admission-form select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23003E78' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px;
+    padding-right: 2.5rem;
+}
+
+/* File Input Styling */
+.admission-form input[type="file"] {
+    padding: 0.8rem 1rem;
+    background: #f8fafc;
+    font-size: 0.95rem;
+}
+
+.admission-form input[type="file"]::-webkit-file-upload-button {
+    background: rgb(0,62,120);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    margin-right: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.admission-form input[type="file"]::-webkit-file-upload-button:hover {
+    background: #1e40af;
+}
+
+/* Form Row Layout */
+.admission-form .row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Submit Button Styling */
+.admit-submit {
+    background: linear-gradient(45deg, rgb(0,62,120), #2563eb);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-align: center;
+    margin-top: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.admit-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,62,120,0.15);
+}
+
+.admit-submit::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: rotate(45deg);
+    transition: all 0.3s ease;
+}
+
+.admit-submit:hover::after {
+    transform: rotate(45deg) translate(50%, 50%);
+}
+
+/* Side Box Styling */
+.admission-side .side-box {
+    background: linear-gradient(135deg, rgb(0,62,120), #1e40af);
+    padding: 2rem;
+    border-radius: 20px;
+    color: white;
+    position: sticky;
+    top: 2rem;
+    box-shadow: 0 10px 30px rgba(0,62,120,0.15);
+}
+
+.admission-side .side-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.admission-side .side-box h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: #ffe600;
+    border-radius: 2px;
+}
+
+.admission-side .side-box p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.admission-side .side-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admission-side .side-box ul li {
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.admission-side .side-box ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #ffe600;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .admission-form-wrap {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .admission-side .side-box {
+        position: relative;
+        top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .admission-section {
+        padding: 3rem 1.5rem;
+    }
+    
+    .admission-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .admission-form {
+        padding: 2rem;
+    }
+    
+    .admission-form .row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .admission-section {
+        padding: 2rem 1rem;
+    }
+    
+    .admission-header h1 {
+        font-size: 2rem;
+    }
+    
+    .admission-form {
+        padding: 1.5rem;
+    }
+    
+    .admission-header h1::after {
+        width: 60px;
+    }
+    
+    .admit-submit {
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Animation Effects */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.admission-header,
+.admission-form,
+.admission-side .side-box {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.admission-form {
+    animation-delay: 0.2s;
+}
+
+.admission-side .side-box {
+    animation-delay: 0.4s;
+}
+
+/* Form Validation Styles */
+.admission-form input:invalid,
+.admission-form select:invalid,
+.admission-form textarea:invalid {
+    border-color: #fc8181;
+}
+
+.admission-form input:invalid:focus,
+.admission-form select:invalid:focus,
+.admission-form textarea:invalid:focus {
+    border-color: #fc8181;
+    box-shadow: 0 0 0 3px rgba(252,129,129,0.1);
+}
+
+/* Success State */
+.admission-form input:valid:not(:placeholder-shown),
+.admission-form select:valid:not(:placeholder-shown),
+.admission-form textarea:valid:not(:placeholder-shown) {
+    border-color: #48bb78;
+}
+
+/* Required Field Indicator */
+.required-field::after {
+    content: '*';
+    color: #e53e3e;
+    margin-left: 4px;
+}

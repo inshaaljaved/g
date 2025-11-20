@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <nav class="fscs-navbar">
+        <div class="fscs-navbar-container">
+            <div class="fscs-navbar-logo">
+                <a href="index.html">
+                    <img src="logo.png" alt="ICMS Education System" class="fscs-logo-img">
+                </a>
+            </div>
+            <button class="navbar-hamburger" id="navbarHamburger" aria-label="Open menu">
+                <span class="bar bar1"></span>
+                <span class="bar bar2"></span>
+                <span class="bar bar3"></span>
+            </button>
+            <ul class="fscs-navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="icmabout.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="#">Admission</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admis-proce.html">Admission Procedure</a></li>
+                        <li><a href="feesses.html">Fee Structure</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Academics</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="princ-val.html">Principal Value Programmes</a></li>
+                        <li><a href="invest-tech.html">Investment in Technologies</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Blog</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="campus-act.html">Campus Activities</a></li>
+                        <li><a href="branches.html">Campuses</a></li>
+                        <li><a href="videos.html">Gallery</a></li>
+                        <li><a href="news-events.html">News & Events</a></li>
+                    </ul>
+                </li>
+                <li><a href="faculties.html">Facilities</a></li>
+               
+                <li><a href="contact-us.html">Contact us</a></li>
+                <li class="navbar-contact-mobile">
+                    <div class="fscs-navbar-contact">
+                        <span class="fscs-navbar-phone-icon">
+                            <!-- Unique phone icon SVG in white -->
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.472 14.382a1.2 1.2 0 0 0-1.2-.28l-2.2.73a15.054 15.054 0 0 1-6.03-6.03l.73-2.2a1.2 1.2 0 0 0-.28-1.2L6.09 3.62A1.2 1.2 0 0 0 4.8 3.2C3.92 3.2 3.2 3.92 3.2 4.8c0 9.04 7.36 16.4 16.4 16.4.88 0 1.6-.72 1.6-1.6a1.2 1.2 0 0 0-.42-.89l-2.01-1.68z"/>
+                            </svg>
+                        </span>
+                        <span class="fscs-navbar-phone-text"><b>+92 333-9119145</b></span>
+                    </div>
+                </li>
+            </ul>
+            <div class="fscs-navbar-contact">
+                <span class="fscs-navbar-phone-icon">
+                        <!-- Unique phone icon SVG in white -->
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382a1.2 1.2 0 0 0-1.2-.28l-2.2.73a15.054 15.054 0 0 1-6.03-6.03l.73-2.2a1.2 1.2 0 0 0-.28-1.2L6.09 3.62A1.2 1.2 0 0 0 4.8 3.2C3.92 3.2 3.2 3.92 3.2 4.8c0 9.04 7.36 16.4 16.4 16.4.88 0 1.6-.72 1.6-1.6a1.2 1.2 0 0 0-.42-.89l-2.01-1.68z"/>
+                        </svg>
+                    </span>
+                    <span class="fscs-navbar-phone-text"><b>+92 333-9119145</b></span>
+                </div>
+        </nav>
+
+          <!-- Social Media Icons Bar -->
+    <div class="social-icons-bar">
+        <a href="https://www.facebook.com/ICMSChairman/" class="social-icon facebook" target="_blank" rel="noopener">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com/ICMSChairman" class="social-icon twitter" target="_blank" rel="noopener">
+            <i class="fab fa-twitter"></i>
+        </a>
+        
+        <a href="https://www.youtube.com/channel/UCIMD0HHE9L97RqpZ3jfWG8w/featuredtps://youtube.com/" class="social-icon youtube" target="_blank" rel="noopener">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="mailto:info@icms.edu.pk" class="social-icon envelope">
+            <i class="fas fa-envelope"></i>
+        </a>
+         <a href="https://wa.me/923339119145" class="social-icon whatsapp" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- About Us Hero Section -->
+    <section class="about-hero slide-in-bottom" id="about-hero">
+        <div class="about-hero-inner">
+            <div class="about-hero-content fade-in delay-1">
+                <h1 class="about-hero-title">About ICMS Education System</h1>
+                <p class="about-hero-subtitle">Empowering minds, building futures since 2000</p>
+                <div class="about-hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">20,000+</span>
+                        <span class="stat-label">Students</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">25+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">700+</span>
+                        <span class="stat-label">Expert Faculty</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Quality Education</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-hero-image">
+                <img src="MX2MX.jpg" alt="ICMS Campus">
+            </div>
+        </div>
+    </section>
+
+    <!-- Our History Section -->
+    <section class="our-history slide-in-left" id="our-history">
+        <div class="our-history-inner">
+            <div class="section-header fade-in delay-1">
+                <h2 class="section-title">Our History</h2>
+                <p class="section-subtitle">A journey of excellence and innovation in education</p>
+            </div>
+            <div class="history-content">
+                <div class="history-text">
+                    <p class="history-description">
+                        At the dawn of the twenty-first century, our founder, Mr. Malik Tajamul Hayat Khan, envisioned an education system that would provide quality and affordable learning opportunities to the masses. Guided by this vision, ICMS has grown into a thriving network of schools and colleges renowned for academic excellence, character building, and holistic student development.  <br>
+
+Our journey began in 1999 as a university-affiliated campus. Building on early success, the ICMS College System was established in 2005, followed by the ICMS School System in 2010. Today, ICMS proudly operates four colleges and five schools across the Peshawar and Nowshera districts.  <br>
+
+In 2018, to further expand access to quality education, our founder introduced the ICMS Franchise System, which now includes 25 school franchises and 6 college franchises. To date, over 15,000 students have graduated from ICMS institutions, and more than 20,000 ICMIANS are currently enrolled across our 50 growing campuses including 45 franchises and 5 branches owned by us. <br>
+
+In this era of rapid technological advancement, ICMS remains at the forefront of innovation. We have integrated digital and activity-based learning to enhance conceptual understanding and prepare students for the challenges of the modern world. <br>
+
+Our strong social media presence offers an inside look into our innovative learning practices, community projects, and vibrant campus life. At ICMS, we are committed to shaping a safe, dynamic, and successful future for every child under our care. <br>
+                    <div class="history-features">
+                        <div class="feature-item hover-float">
+                            <i class="fa-solid fa-building"></i>
+                            <div>
+                                <h4>International Standard Infrastructure</h4>
+                                <p>Proportionally built facilities meeting international standards</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-snowflake"></i>
+                            <div>
+                                <h4>Air Conditioned Classrooms</h4>
+                                <p>Vast area with comfortable, climate-controlled learning spaces</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-flask"></i>
+                            <div>
+                                <h4>Modern Laboratories</h4>
+                                <p>Well-equipped computer and science labs with updated technology</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-users"></i>
+                            <div>
+                                <h4>Examination Hall</h4>
+                                <p>Spacious hall accommodating more than 800 students</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-mosque"></i>
+                            <div>
+                                <h4>Prayer Facility</h4>
+                                <p>Dedicated student lobby and prayer facilities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Chairman's Message Header -->
+ 
+
+    <!-- Chairman's Welcome Section -->
+    <section class="chairman-welcome slide-in-right" id="chairman-welcome">
+        <div class="chairman-welcome-inner">
+            <div class="chairman-content fade-in delay-2">
+                <figure class="chairman-figure">
+                    <div class="chairman-image" role="group" aria-label="Chairman image and video">
+                        <img src="ceo.webp" alt="Mr. Tajammal Nayal - Chairman">
+                        <div class="play-overlay">
+                            <button class="play-button" aria-label="Play Chairman message video" title="Play Chairman message">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <figcaption class="caption">Malik Tajamul Hayat Khan <small>CEO & Founder — ICMS Education System</small></figcaption>
+                </figure>
+                <div class="chairman-text">
+                    <h2 class="chairman-title">CEO & Founder Message</h2>
+                    <div class="title-underline"></div>
+                    <div class="chairman-message">
+                        <p>
+                            Welcome to ICMS Education System, where we have been committed to providing quality education and fostering academic excellence since our establishment. Our institution has grown to become a beacon of learning, dedicated to nurturing young minds and preparing them for the challenges of tomorrow.
+                        </p>
+                        <p>
+                            At ICMS, we believe that education is not just about acquiring knowledge, but about developing character, critical thinking, and leadership skills. Our experienced faculty, modern facilities, and innovative teaching methods ensure that every student receives the best possible education in a supportive and inspiring environment.
+                        </p>
+                        <p>
+                            We are proud of our achievements and the positive impact we have made on our community. Our graduates have gone on to excel in various fields, contributing meaningfully to society and making us proud of their accomplishments.
+                        </p>
+                    </div>
+                    <div class="chairman-signature">
+                        <p class="signature-name">Malik Tajamul Hayat Khan</p>
+                        <p class="signature-title">Malik Tajamul Hayat Khan CEO and Founder of ICMS Education System Networks Pakistan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ICMS Mission Section -->
+    <section class="icms-mission rotate-in" id="icms-mission">
+        <div class="icms-mission-inner">
+            <div class="mission-content fade-in delay-1">
+                <div class="mission-text">
+                    <h2 class="mission-title">ICMS Mission</h2>
+                    <p class="mission-description">
+                        ICMS College System is devoted to excellence in teaching, learning, and research, and in developing leaders in many disciplines who make a difference all over Pakistan. The ICMS College, which is based in KPK Different Regions, has an enrollment of more than 3000 Students.
+                    </p>
+                    <div class="mission-values">
+                        <div class="value-item hover-float">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <h4>Academic Excellence</h4>
+                            <p>Committed to providing world-class education</p>
+                        </div>
+                        <div class="value-item">
+                            <i class="fa-solid fa-users"></i>
+                            <h4>Community Building</h4>
+                            <p>Fostering strong relationships between students and faculty</p>
+                        </div>
+                        <div class="value-item">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <h4>Innovation</h4>
+                            <p>Embracing modern teaching methods and technology</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mission-images">
+                    <div class="mission-image-grid">
+                        <img src="MX3MX.jpg" alt="Student Activities" class="mission-img-1">
+                        <img src="student.jpg" alt="Campus Events" class="mission-img-2">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Vision Section -->
+    <section class="our-vision bounce-in" id="our-vision">
+        <div class="our-vision-inner">
+            <div class="vision-content fade-in delay-2">
+                <div class="vision-text">
+                    <h2 class="vision-title">Our Vision</h2>
+                    <p class="vision-description">
+                        To be the leading educational institution that transforms lives through innovative learning, character development, and academic excellence. We envision a future where every student reaches their full potential and contributes meaningfully to society.
+                    </p>
+                    <p class="vision-description">
+                        Our vision is rooted in the belief that education should not only impart knowledge but also instill values, critical thinking, and leadership qualities that prepare students for the challenges of tomorrow.
+                    </p>
+                    <div class="vision-goals">
+                        <div class="goal-item hover-float">
+                            <i class="fa-solid fa-target"></i>
+                            <span>Excellence in Education</span>
+                        </div>
+                        <div class="goal-item">
+                            <i class="fa-solid fa-heart"></i>
+                            <span>Character Development</span>
+                        </div>
+                        <div class="goal-item">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span>Future Leaders</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vision-image">
+                    <img src="WhatsApp Image 2025-10-16 at 19.40.06_0f2779d7.jpg" alt="Our Vision">
+                    <div class="vision-overlay">
+                        <div class="play-button">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+        
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    
+                        <img src="logo.png" alt="ICMS Logo" class="logo-img">
+
+                    <p class="footer-description">
+                        Empowering students with quality education and innovative learning experiences. 
+                        Building tomorrow's leaders through excellence in academics and character development.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/ICMSChairman/" class="social-link" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/ICMSChairman" class="social-link" aria-label="Twitter">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCIMD0HHE9L97RqpZ3jfWG8w/featured" class="social-link" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="icmabout.html">About Us</a></li>
+                        <li><a href="train-proce.html">Academics</a></li>
+                        <li><a href="admis-proce.html">Admissions</a></li>
+                        <li><a href="faculties.html">Facilities</a></li>
+                        <li><a href="news-events.html">News & Events</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Academics</h4>
+                    <ul class="footer-links">
+                        <li><a href="princ-val.html">Principal Value Programmes</a></li>
+                        <li><a href="train-proce.html">Trainings Process</a></li>
+                        <li><a href="invest-tech.html">Investment in Technologies</a></li>
+                        <li><a href="quality-assu.html">Quality Assurance</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span>Address</span>
+                                <p>Peshawar,Paksitan</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span>Phone</span>
+                                <p>+92 333-9119145</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span>Email</span>
+                                <p>info@icms.edu.pk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        &copy; 2025 ICMS. All rights reserved. | 
+                        <a href="#privacy">Privacy Policy</a> | 
+                        <a href="#terms">Terms of Service</a>
+                    </p>
+                    <div class="footer-badges">
+                        <span class="badge">Accredited</span>
+                        <span class="badge">ISO Certified</span>
+                        <span class="badge">Quality Assured</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+ 
+     <script src="them.js"></script>
+</body>
+</html>

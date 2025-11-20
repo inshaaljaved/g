@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <nav class="fscs-navbar">
+        <div class="fscs-navbar-container">
+            <div class="fscs-navbar-logo">
+                <a href="index.html">
+                    <img src="logo.png" alt="ICMS Education System" class="fscs-logo-img">
+                </a>
+            </div>
+            <button class="navbar-hamburger" id="navbarHamburger" aria-label="Open menu">
+                <span class="bar bar1"></span>
+                <span class="bar bar2"></span>
+                <span class="bar bar3"></span>
+            </button>
+            <ul class="fscs-navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="icmabout.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="#">Admission</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admis-proce.html">Admission Procedure</a></li>
+                        <li><a href="feesses.html">Fee Structure</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Academics</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="princ-val.html">Principal Value Programmes</a></li>
+                        <li><a href="invest-tech.html">Investment in Technologies</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Blog</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="campus-act.html">Campus Activities</a></li>
+                        <li><a href="branches.html">Campuses</a></li>
+                        <li><a href="videos.html">Gallery</a></li>
+                        <li><a href="news-events.html">News & Events</a></li>
+                    </ul>
+                </li>
+                <li><a href="faculties.html">Facilities</a></li>
+               
+                <li><a href="contact-us.html">Contact us</a></li>
+                <li class="navbar-contact-mobile">
+                    <div class="fscs-navbar-contact">
+                        <span class="fscs-navbar-phone-icon">
+                            <!-- Unique phone icon SVG in white -->
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.472 14.382a1.2 1.2 0 0 0-1.2-.28l-2.2.73a15.054 15.054 0 0 1-6.03-6.03l.73-2.2a1.2 1.2 0 0 0-.28-1.2L6.09 3.62A1.2 1.2 0 0 0 4.8 3.2C3.92 3.2 3.2 3.92 3.2 4.8c0 9.04 7.36 16.4 16.4 16.4.88 0 1.6-.72 1.6-1.6a1.2 1.2 0 0 0-.42-.89l-2.01-1.68z"/>
+                            </svg>
+                        </span>
+                        <span class="fscs-navbar-phone-text"><b>+92 333-9119145</b></span>
+                    </div>
+                </li>
+            </ul>
+            <div class="fscs-navbar-contact">
+                <span class="fscs-navbar-phone-icon">
+                        <!-- Unique phone icon SVG in white -->
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382a1.2 1.2 0 0 0-1.2-.28l-2.2.73a15.054 15.054 0 0 1-6.03-6.03l.73-2.2a1.2 1.2 0 0 0-.28-1.2L6.09 3.62A1.2 1.2 0 0 0 4.8 3.2C3.92 3.2 3.2 3.92 3.2 4.8c0 9.04 7.36 16.4 16.4 16.4.88 0 1.6-.72 1.6-1.6a1.2 1.2 0 0 0-.42-.89l-2.01-1.68z"/>
+                        </svg>
+                    </span>
+                    <span class="fscs-navbar-phone-text"><b>+92 333-9119145</b></span>
+                </div>
+        </nav>
+
+          <!-- Social Media Icons Bar -->
+    <div class="social-icons-bar">
+        <a href="https://www.facebook.com/ICMSChairman/" class="social-icon facebook" target="_blank" rel="noopener">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com/ICMSChairman" class="social-icon twitter" target="_blank" rel="noopener">
+            <i class="fab fa-twitter"></i>
+        </a>
+        
+        <a href="https://www.youtube.com/channel/UCIMD0HHE9L97RqpZ3jfWG8w/featuredtps://youtube.com/" class="social-icon youtube" target="_blank" rel="noopener">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="mailto:info@icms.edu.pk" class="social-icon envelope">
+            <i class="fas fa-envelope"></i>
+        </a>
+         <a href="https://wa.me/923339119145" class="social-icon whatsapp" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+        <!-- Main Content -->
+    <!-- Fee Structure Section -->
+    <section class="fee-structure-section">
+        <div class="fee-structure-container">
+            <div class="fee-structure-header animate fade-in-up">
+                <h1 class="fee-structure-title">Student Fee Payment Plan</h1>
+                <p class="fee-structure-subtitle">Session 2025-26 (1st Year)</p>
+            </div>
+
+            <div class="fee-table-wrapper animate fade-in-up delay-200">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Installments</th>
+                            <th>Date/Month of Payment</th>
+                            <th>Admission Fee</th>
+                            <th>Tuition Fee</th>
+                            <th>Total</th>
+                            <th>Months Covered</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="installment-col">1st</td>
+                            <td class="date-col">At the time of admission</td>
+                            <td class="fee-amount">25,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">35,000/-</td>
+                            <td>July & Aug 2019</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">2nd</td>
+                            <td class="date-col">1st Sep to 10th Sep 2019</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>Sep & Oct 2019</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">3rd</td>
+                            <td class="date-col">1st Oct to 10th Oct 2019</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>Nov & Dec 2019</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">4th</td>
+                            <td class="date-col">1st Nov to 10th Nov 2019</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>Jan & Feb 2020</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">5th</td>
+                            <td class="date-col">1st Dec to 10th Dec 2019</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>Mar & Apr 2020</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">6th</td>
+                            <td class="date-col">1st Jan to 10th Jan 2020</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>May & June 2020</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2">Total</td>
+                            <td class="fee-amount">25,000/-</td>
+                            <td class="fee-amount">60,000/-</td>
+                            <td class="fee-amount">85,000/-</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="fee-notes animate fade-in-up delay-400">
+                <h3><i class="fas fa-info-circle"></i> Important Notes</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Transport charges are not included</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Examination fee Rs. 5,000/-</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Board Enrollment Rs. 700/-</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Field trips outside the city (Islamabad & Lahore) have to be paid extra Rs. 5,000/-</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>I.D Card Rs. 1,000/-</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Second Fee Structure Section -->
+    <section class="fee-structure-section" style="background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);">
+        <div class="fee-structure-container">
+            <div class="fee-structure-header animate fade-in-up">
+                <h1 class="fee-structure-title">Student Fee Payment Plan (2nd Year)</h1>
+                <p class="fee-structure-subtitle">Session 2019-20</p>
+            </div>
+
+            <div class="fee-table-wrapper animate fade-in-up delay-200">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Installments</th>
+                            <th>Date/Month of Payment</th>
+                            <th>Tuition Fee</th>
+                            <th>Total</th>
+                            <th>Months Covered</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="installment-col">1st</td>
+                            <td class="date-col">At the time of admission</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>July & Aug 2019</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">2nd</td>
+                            <td class="date-col">1st Sep to 10th Sep 2019</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>Sep & Oct 2019</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">3rd</td>
+                            <td class="date-col">1st Oct to 10th Oct 2019</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>Nov & Dec 2019</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">4th</td>
+                            <td class="date-col">1st Nov to 10th Nov 2019</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>Jan & Feb 2020</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">5th</td>
+                            <td class="date-col">1st Dec to 10th Dec 2019</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>Mar & Apr 2020</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">6th</td>
+                            <td class="date-col">1st Jan to 10th Jan 2020</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td class="fee-amount">10,000/-</td>
+                            <td>May & June 2020</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2">Total</td>
+                            <td class="fee-amount">60,000/-</td>
+                            <td class="fee-amount">60,000/-</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="fee-notes animate fade-in-up delay-400">
+                <h3><i class="fas fa-info-circle"></i> Additional Charges</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Paper Retest <span class="fee-amount">1,000/-</span></span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Handwriting <span class="fee-amount">500/-</span></span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Security fees <span class="fee-amount">500/-</span></span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>M.E Rs. <span class="fee-amount">1,000/-</span></span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>I.D Card Rs. <span class="fee-amount">500/-</span></span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Prayer Expense <span class="fee-amount">500/-</span></span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>OMC <span class="fee-amount">500/-</span></span>
+                    </li>
+                </ul>
+                <div class="fee-notes-extra" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(251, 191, 36, 0.3);">
+                    <p style="color: #92400e; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> Field trips outside the city (Islamabad & Lahore) have to be paid extra Rs. 5,000/-
+                    </p>
+                    <p style="color: #92400e; font-size: 0.9rem; margin-top: 0.5rem;">
+                        <i class="fas fa-info-circle"></i> If you do not want to send your children have the liberty to write "No" on the consent letter sent.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- School Fee Structure Section -->
+    <section class="fee-structure-section" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);">
+        <div class="fee-structure-container">
+            <div class="fee-structure-header animate fade-in-up">
+                <h1 class="fee-structure-title">Student Fee Payment Plan (School)</h1>
+                <p class="fee-structure-subtitle">Class-wise Fee Structure</p>
+            </div>
+
+            <div class="fee-table-wrapper animate fade-in-up delay-200">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Admission Fee</th>
+                            <th>Tuition Fee</th>
+                            <th>Transport Fee</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="installment-col">Play Group (Combined)</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Nursery (Combined)</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">K.G (Combined)</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 1</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 2</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 3</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 4</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 5</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 6</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 7 (Boys Only)</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 8 (Boys Only)</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 9 (Boys Only)</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">Class 10 (Boys Only)</td>
+                            <td class="fee-amount">Rs. 15,000/- One time</td>
+                            <td class="fee-amount">Rs. 3,500/- monthly</td>
+                            <td class="fee-amount">Rs. 2,500/- monthly</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="fee-notes animate fade-in-up delay-400">
+                <h3><i class="fas fa-info-circle"></i> Important Notes:</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Admission fee Rs. 15,000/- will be charged at first for entry class. (Equivalent is one class fee)</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Examination fee Rs. 2,500/- in the month of March.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Document fee Rs. 1,500/- in the month of September.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Monthly tuition fee will be increased by 10% every year.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>A 5% surcharge will be taken after 10th of every month (Late fee).</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>For new registration form and prospectus Rs.500/- admission are free.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monthly Payment Plan Section -->
+    <section class="fee-structure-section" style="background: linear-gradient(135deg, #f0fff4 0%, #dcfce7 100%);">
+        <div class="fee-structure-container">
+            <div class="fee-structure-header animate fade-in-up">
+                <h1 class="fee-structure-title">Monthly Payment Plan</h1>
+                <p class="fee-structure-subtitle">Month-wise Fee Structure</p>
+            </div>
+
+            <div class="fee-table-wrapper animate fade-in-up delay-200">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Months</th>
+                            <th>Admission Fee</th>
+                            <th>Mode of Payment</th>
+                            <th>Months Covered</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="installment-col">At the time of Admission</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">3,500+3,500</td>
+                            <td>April, May</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">April</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500+3,500</td>
+                            <td>June, July</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">May</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">June</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">July</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500</td>
+                            <td>August</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">August</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500</td>
+                            <td>September</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">September</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500</td>
+                            <td>October</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">October</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500</td>
+                            <td>November</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">November</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500</td>
+                            <td>December</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">December</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500</td>
+                            <td>January</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">January</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500</td>
+                            <td>February</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">February</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500</td>
+                            <td>March</td>
+                        </tr>
+                        <tr>
+                            <td class="installment-col">March</td>
+                            <td class="fee-amount">-</td>
+                            <td class="fee-amount">3,500</td>
+                            <td>March</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>Total</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">42,000</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="fee-notes animate fade-in-up delay-400">
+                <h3><i class="fas fa-info-circle"></i> Additional Requirements</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Paper Exam: Rs. 2,500/-</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Paper Forms</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>School Items</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Pictures (2)</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Certificates</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-circle-check"></i>
+                        <span>Document Activities Rs. 1,000/-</span>
+                    </li>
+                </ul>
+
+                <div class="fee-notes-extra" style="margin-top: 1.5rem;">
+                    <h4 style="color: #065f46; margin-bottom: 1rem;">Important Information:</h4>
+                    <ol style="list-style-type: decimal; padding-left: 1.5rem; color: #065f46;">
+                        <li>Annual function</li>
+                        <li>Transportation in the above mentioned</li>
+                        <li>Uniform compulsory</li>
+                        <li>Children must be punctual to the starting time of the prospectus</li>
+                    </ol>
+                </div>
+
+                <div class="fee-notes-extra" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(5, 150, 105, 0.2);">
+                    <h4 style="color: #065f46; margin-bottom: 0.5rem;">Excursions:</h4>
+                    <p style="color: #065f46; font-size: 0.9rem; line-height: 1.5;">
+                        Field trips outside the city (Islamabad) have to be paid as the school required.<br>
+                        Rs.5/- for conveyance (Rs. 1,500/-)<br>
+                        Rs.5/- for concession if there is no fresh child want and contact letter sent by the school one week before.
+                    </p>
+                    <p style="color: #065f46; font-size: 0.9rem; margin-top: 1rem;">
+                        <strong>Note:</strong> The classes that are air conditioned will be charged Rs.500 per month in the months of April - May and September.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Junior School Fee Structure Section -->
+    <section class="fee-structure-section" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);">
+        <div class="fee-structure-container">
+            <div class="fee-structure-header animate fade-in-up">
+                <h1 class="fee-structure-title">ICMS SCHOOL SYSTEM JUNIOR</h1>
+                <p class="fee-structure-subtitle">Fee Structure (Boys & Girls)</p>
+            </div>
+
+            <div class="fee-table-wrapper animate fade-in-up delay-200">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>S.NO</th>
+                            <th>Class</th>
+                            <th>Admission Fee</th>
+                            <th>Registration Fee</th>
+                            <th>Promotion Fee</th>
+                            <th>Tuition Fee (Monthly)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td class="installment-col">Play Group</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">7,500</td>
+                            <td class="fee-amount">Nil</td>
+                            <td class="fee-amount">5,000</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td class="installment-col">Nursery</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">7,500</td>
+                            <td class="fee-amount">5,000</td>
+                            <td class="fee-amount">5,000</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td class="installment-col">K.G</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">7,500</td>
+                            <td class="fee-amount">5,000</td>
+                            <td class="fee-amount">5,000</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td class="installment-col">Class 1</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">7,500</td>
+                            <td class="fee-amount">5,000</td>
+                            <td class="fee-amount">5,000</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td class="installment-col">Class 2</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">7,500</td>
+                            <td class="fee-amount">5,000</td>
+                            <td class="fee-amount">5,000</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td class="installment-col">Class 3</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">7,500</td>
+                            <td class="fee-amount">5,000</td>
+                            <td class="fee-amount">5,000</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td class="installment-col">Class 4</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">7,500</td>
+                            <td class="fee-amount">5,000</td>
+                            <td class="fee-amount">5,000</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td class="installment-col">Class 5</td>
+                            <td class="fee-amount">15,000</td>
+                            <td class="fee-amount">7,500</td>
+                            <td class="fee-amount">5,000</td>
+                            <td class="fee-amount">5,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="fee-notes animate fade-in-up delay-400" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="fee-rules">
+                    <h3><i class="fas fa-info-circle"></i> Important Notes:</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <span>Registration fee will be taken instead of Admission fee at the month of admission time</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <span>After admission three is done, then registration fee will be replaced and Admission fee will be taken</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <span>Admission fee will be taken every year (promotion to next class)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <span>Promotion fee will be taken every year</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <span>Monthly tuition fee will be increased by 10% every year</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <span>If fee is not paid, 10% fine will be added to the next month fee challan</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="contact-info" style="background: rgba(255, 255, 255, 0.7); padding: 1.5rem; border-radius: 12px;">
+                    <h3 style="color: rgb(0, 62, 120); margin-bottom: 1rem;">Contact Information</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>Address:</strong></p>
+                    <p style="margin-bottom: 0.5rem;">House #1-A, Street #1,</p>
+                    <p style="margin-bottom: 1rem;">Sector F-1, Phase 1,</p>
+                    <p style="margin-bottom: 1rem;">Hayatabad Peshawar</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Contact No:</strong></p>
+                    <p>091-5845264-5</p>
+                    <p>0333-9119145</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    
+                        <img src="logo.png" alt="ICMS Logo" class="logo-img">
+
+                    <p class="footer-description">
+                        Empowering students with quality education and innovative learning experiences. 
+                        Building tomorrow's leaders through excellence in academics and character development.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/ICMSChairman/" class="social-link" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/ICMSChairman" class="social-link" aria-label="Twitter">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCIMD0HHE9L97RqpZ3jfWG8w/featured" class="social-link" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="icmabout.html">About Us</a></li>
+                        <li><a href="train-proce.html">Academics</a></li>
+                        <li><a href="admis-proce.html">Admissions</a></li>
+                        <li><a href="faculties.html">Facilities</a></li>
+                        <li><a href="news-events.html">News & Events</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Academics</h4>
+                    <ul class="footer-links">
+                        <li><a href="princ-val.html">Principal Value Programmes</a></li>
+                        <li><a href="train-proce.html">Trainings Process</a></li>
+                        <li><a href="invest-tech.html">Investment in Technologies</a></li>
+                        <li><a href="quality-assu.html">Quality Assurance</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span>Address</span>
+                                <p>Peshawar,Paksitan</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span>Phone</span>
+                                <p>+92 333-9119145</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span>Email</span>
+                                <p>info@icms.edu.pk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        &copy; 2025 ICMS. All rights reserved. | 
+                        <a href="#privacy">Privacy Policy</a> | 
+                        <a href="#terms">Terms of Service</a>
+                    </p>
+                    <div class="footer-badges">
+                        <span class="badge">Accredited</span>
+                        <span class="badge">ISO Certified</span>
+                        <span class="badge">Quality Assured</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+ 
+     <script src="them.js"></script>
+</body>
+</html>
+
+
+
+
+
